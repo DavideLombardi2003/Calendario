@@ -1,0 +1,25 @@
+name: App Android
+on:
+  push:
+    paths: ['android.zip', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o android.zip -d src
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: gradle -p src/android assembleDebug --no-daemon
+      - name: Pubblica APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+ %
