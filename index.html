@@ -55,11 +55,11 @@ main{padding:4px 14px 130px}
 .evs{display:grid;gap:6px}
 .ev{display:grid;grid-template-columns:minmax(0,1fr) auto 30px;align-items:center;gap:10px;width:100%;min-height:58px;text-align:left;border-radius:14px;padding:10px 8px 10px 16px;background:var(--c,#a8c7fa);color:var(--t,#1d192b)}
 .ev:active{filter:brightness(.92)}
-.et{font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.et{font-size:21px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .eh{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ii{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
 .ii svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.ev.ad{min-height:44px;padding-block:6px}.ev.ad .et{font-size:15px}
+.ev.ad{min-height:48px;padding-block:8px}.ev.ad .et{font-size:18px}
 .ev.past{opacity:.6}
 .nl{position:relative;height:2px;background:var(--ink);margin:4px 0 4px 6px;border-radius:1px}
 .nl::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
@@ -323,10 +323,10 @@ async function loadAll(){try{if(!cals.length)await loadCals();await loadEvents()
 
 /* ---------- agenda ---------- */
 function chip(ev,i){
-  const c=calOf(ev.cal).color,now=new Date();
+  const co=calOf(ev.cal),c=co.color,now=new Date();
   const past=ev.e?ev.e<=now:false;
   const time=ev.allDay?'':hm(ev.s)+(ev.e?'–'+hm(ev.e):'');
-  return'<button class="ev'+(ev.allDay?' ad':'')+(past?' past':'')+'" data-i="'+i+'" style="--c:'+esc(deep(c))+';--t:#fff" aria-label="'+esc(ev.title+(time?', '+time:'')+'. Informazioni')+'"><span class="et">'+esc(ev.title)+'</span><span class="eh">'+esc(time)+'</span><span class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span></button>';
+  return'<button class="ev'+(ev.allDay?' ad':'')+(past?' past':'')+'" data-i="'+i+'" style="--c:'+esc(co.primary?'#1f3d8a':deep(c))+';--t:#fff" aria-label="'+esc(ev.title+(time?', '+time:'')+'. Informazioni')+'"><span class="et">'+esc(ev.title)+'</span><span class="eh">'+esc(time)+'</span><span class="ii"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span></button>';
 }
 const nowLine='<div class="nl" aria-label="Ora attuale"></div>';
 function render(){
